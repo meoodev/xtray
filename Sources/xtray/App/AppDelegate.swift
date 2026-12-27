@@ -1,0 +1,98 @@
+import AppKit
+
+/// Composition root: wires domain services, settings, and presentation controllers together.
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    private let settings: AppSettings
+    private let clipboardMonitor: ClipboardMonitor
+    private let shelfService: FileShelfService
+    private let converterService: QuickConverterService
+    private let timerService: FocusTimerService
+    private let calendarService: CalendarEventsService
+    private let bunnyService: BunnyChatService
+    private let geometryCalculator: NotchGeometryProviding
+
+    private var notchPanelController: NotchPanelController?
+    private var settingsWindowController: SettingsWindowController?
+    private var statusBarController: StatusBarController?
+
+    override init() {
+        let appSettings = AppSettings(store: UserDefaultsSettingsStore())
+        self.settings = appSettings
+        self.clipboardMonitor = ClipboardMonitor(settings: appSettings)
+        self.shelfService = FileShelfService()
+        self.converterService = QuickConverterService()
+        self.timerService = FocusTimerService()
+        self.calendarService = CalendarEventsService()
+        self.bunnyService = BunnyChatService(settings: appSettings)
+        self.geometryCalculator = NotchGeometryCalculator()
+        super.init()
+    }
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        AppIconGenerator.applyDockIcon(accentColor: settings.accentColor)
+        clipboardMonitor.start()
+
+        let panelController = NotchPanelController(
+            clipboardMonitor: clipboardMonitor,
+            shelfService: shelfService,
+            converterService: converterService,
+            timerService: timerService,
+            calendarService: calendarService,
+            bunnyService: bunnyService,
+            settings: settings,
+            geometryCalculator: geometryCalculator,
+            onOpenSettings: { [weak self] in
+                self?.settingsWindowController?.show()
+            }
+        )
+        panelController.show()
+        self.notchPanelController = panelController
+
+        let settingsController = SettingsWindowController(
+            settings: settings,
+            clipboardMonitor: clipboardMonitor,
+            shelfService: shelfService,
+            onToggleIsland: { [weak panelController] in
+                panelController?.toggle()
+            }
+        )
+        self.settingsWindowController = settingsController
+
+        let statusBar = StatusBarController(
+            timerService: timerService,
+            settings: settings,
+            onToggleIsland: { [weak panelController] in
+                panelController?.toggle()
+            },
+            onOpenSettings: { [weak settingsController] in
+                settingsController?.show()
+            },
+            onClearHistory: { [weak clipboardMonitor] in
+                clipboardMonitor?.clear()
+            },
+            onQuit: {
+                NSApp.terminate(nil)
+            }
+        )
+        statusBar.install()
+        self.statusBarController = statusBar
+
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(handleScreenParametersChanged),
+            name: NSApplication.didChangeScreenParametersNotification,
+            object: nil
+        )
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        clipboardMonitor.stop()
+        timerService.stop()
+        notchPanelController?.tearDown()
+    }
+
+    @objc private func handleScreenParametersChanged() {
+        notchPanelController?.updateGeometry()
+    }
+}
