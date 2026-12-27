@@ -221,6 +221,20 @@ enum LocaleEN {
         .sectionWorkMode: "Mode",
         .thinkingMode: "Thinking mode",
         .terminalAccess: "Terminal access",
-        .autoRunCommands: "Run without confirmation"
+        .autoRunCommands: "Run without confirmation",
+
+        // Updates
+        .sectionUpdates: "Updates",
+        .autoCheckUpdates: "Check for updates automatically",
+        .checkForUpdates: "Check for updates",
+        .checkingUpdates: "Checking…",
+        .upToDate: "You're up to date",
+        .updateAvailablePrefix: "Update available",
+        .installUpdate: "Update",
+        .downloadingUpdate: "Downloading…",
+        .installingUpdate: "Installing…",
+        .updateNotificationTitle: "xtray Update",
+        .updateMenuItemPrefix: "Update to",
+        .updateErrorPrefix: "Error:"
     ]
 }

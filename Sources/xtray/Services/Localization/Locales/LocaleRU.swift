@@ -221,6 +221,20 @@ enum LocaleRU {
         .sectionWorkMode: "Режим работы",
         .thinkingMode: "Режим размышлений (thinking)",
         .terminalAccess: "Доступ к терминалу",
-        .autoRunCommands: "Запускать без подтверждения"
+        .autoRunCommands: "Запускать без подтверждения",
+
+        // Updates
+        .sectionUpdates: "Обновления",
+        .autoCheckUpdates: "Проверять обновления автоматически",
+        .checkForUpdates: "Проверить обновления",
+        .checkingUpdates: "Проверка…",
+        .upToDate: "Установлена последняя версия",
+        .updateAvailablePrefix: "Доступно обновление",
+        .installUpdate: "Обновить",
+        .downloadingUpdate: "Загрузка…",
+        .installingUpdate: "Установка…",
+        .updateNotificationTitle: "Обновление xtray",
+        .updateMenuItemPrefix: "Обновить до",
+        .updateErrorPrefix: "Ошибка:"
     ]
 }

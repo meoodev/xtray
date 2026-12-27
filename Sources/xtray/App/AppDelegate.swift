@@ -10,6 +10,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let timerService: FocusTimerService
     private let calendarService: CalendarEventsService
     private let bunnyService: BunnyChatService
+    private let updateService: UpdateService
     private let geometryCalculator: NotchGeometryProviding
 
     private var notchPanelController: NotchPanelController?
@@ -25,6 +26,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         self.timerService = FocusTimerService()
         self.calendarService = CalendarEventsService()
         self.bunnyService = BunnyChatService(settings: appSettings)
+        self.updateService = UpdateService(settings: appSettings)
         self.geometryCalculator = NotchGeometryCalculator()
         super.init()
     }
@@ -53,6 +55,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             settings: settings,
             clipboardMonitor: clipboardMonitor,
             shelfService: shelfService,
+            updateService: updateService,
             onToggleIsland: { [weak panelController] in
                 panelController?.toggle()
             }
@@ -62,6 +65,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let statusBar = StatusBarController(
             timerService: timerService,
             settings: settings,
+            updateService: updateService,
             onToggleIsland: { [weak panelController] in
                 panelController?.toggle()
             },
@@ -77,6 +81,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         )
         statusBar.install()
         self.statusBarController = statusBar
+        updateService.startPeriodicChecks()
 
         NotificationCenter.default.addObserver(
             self,
@@ -87,6 +92,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        updateService.stopPeriodicChecks()
         clipboardMonitor.stop()
         timerService.stop()
         notchPanelController?.tearDown()

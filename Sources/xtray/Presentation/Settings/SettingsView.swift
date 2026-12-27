@@ -48,6 +48,7 @@ struct SettingsView: View {
     @ObservedObject var settings: AppSettings
     @ObservedObject var clipboardMonitor: ClipboardMonitor
     @ObservedObject var shelfService: FileShelfService
+    @ObservedObject var updateService: UpdateService
     @ObservedObject var navigation: SettingsNavigationState
     let onToggleIsland: () -> Void
 
@@ -306,13 +307,79 @@ struct SettingsView: View {
                 }
             }
 
+            GlassCard(title: settings.tr(.sectionUpdates)) {
+                toggleRow(settings.tr(.autoCheckUpdates), isOn: Binding(
+                    get: { settings.autoCheckUpdates },
+                    set: { newValue in
+                        settings.autoCheckUpdates = newValue
+                        if newValue {
+                            updateService.startPeriodicChecks()
+                        } else {
+                            updateService.stopPeriodicChecks()
+                        }
+                    }
+                ))
+
+                GlassDivider()
+
+                GlassRow(title: updateStatusLabel) {
+                    if let release = updateService.availableRelease {
+                        Button {
+                            updateService.installUpdate(release)
+                        } label: {
+                            Text("\(settings.tr(.installUpdate)) v\(release.version)")
+                                .font(.system(size: 11.5, weight: .semibold))
+                                .foregroundStyle(Color.white)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 5)
+                                .background(settings.accentColor.opacity(0.85), in: RoundedRectangle(cornerRadius: UITheme.controlRadius, style: .continuous))
+                                .contentShape(RoundedRectangle(cornerRadius: UITheme.controlRadius, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+                    } else {
+                        Button {
+                            updateService.checkForUpdates(manual: true)
+                        } label: {
+                            Text(settings.tr(.checkForUpdates))
+                                .font(.system(size: 11.5, weight: .medium))
+                                .foregroundStyle(updateService.isBusy ? Color.white.opacity(0.35) : Color.white.opacity(0.88))
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 5)
+                                .background(Color.white.opacity(updateService.isBusy ? 0.04 : 0.09), in: RoundedRectangle(cornerRadius: UITheme.controlRadius, style: .continuous))
+                                .contentShape(RoundedRectangle(cornerRadius: UITheme.controlRadius, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(updateService.isBusy)
+                    }
+                }
+            }
+
             GlassCard(title: settings.tr(.sectionAbout)) {
                 GlassRow(title: "xtray") {
-                    Text("macOS 14+ · SwiftUI")
+                    Text("v\(updateService.currentVersion) · macOS 14+")
                         .font(.system(size: 11, design: .monospaced))
                         .foregroundStyle(Color.white.opacity(0.45))
                 }
             }
+        }
+    }
+
+    private var updateStatusLabel: String {
+        switch updateService.status {
+        case .idle:
+            return "v\(updateService.currentVersion)"
+        case .checking:
+            return settings.tr(.checkingUpdates)
+        case .upToDate(let v):
+            return "\(settings.tr(.upToDate)) (v\(v))"
+        case .updateAvailable(let release):
+            return "\(settings.tr(.updateAvailablePrefix)) v\(release.version)"
+        case .downloading(let release):
+            return "\(settings.tr(.downloadingUpdate)) v\(release.version)"
+        case .installing(let release):
+            return "\(settings.tr(.installingUpdate)) v\(release.version)"
+        case .error(let msg):
+            return "\(settings.tr(.updateErrorPrefix)) \(msg)"
         }
     }
 

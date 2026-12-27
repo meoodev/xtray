@@ -61,6 +61,7 @@ final class AppSettings: ObservableObject {
         static let bunnyAutoRunCommands = "bunnyAutoRunCommands"
         static let bunnyThinkingEnabled = "bunnyThinkingEnabled"
         static let appLanguage = "appLanguage"
+        static let autoCheckUpdates = "autoCheckUpdates"
         static let maxHistoryItems = "maxHistoryItems"
         static let pollInterval = "pollInterval"
         static let ignoreConcealed = "ignoreConcealed"
@@ -254,6 +255,9 @@ final class AppSettings: ObservableObject {
     @Published var appLanguage: AppLanguage {
         didSet { store.set(appLanguage.rawValue, forKey: Keys.appLanguage) }
     }
+    @Published var autoCheckUpdates: Bool {
+        didSet { store.set(autoCheckUpdates, forKey: Keys.autoCheckUpdates) }
+    }
 
     func tr(_ key: L10nKey) -> String {
         L10n.string(for: key, language: appLanguage)
@@ -364,6 +368,7 @@ final class AppSettings: ObservableObject {
         self.bunnyThinkingEnabled = store.bool(forKey: Keys.bunnyThinkingEnabled) ?? false
         let langRaw = store.string(forKey: Keys.appLanguage) ?? AppLanguage.ru.rawValue
         self.appLanguage = AppLanguage(rawValue: langRaw) ?? .ru
+        self.autoCheckUpdates = store.bool(forKey: Keys.autoCheckUpdates) ?? true
         self.showShadow = store.bool(forKey: Keys.showShadow) ?? true
         self.shadowOpacity = store.double(forKey: Keys.shadowOpacity) ?? 0.36
 
@@ -581,6 +586,7 @@ final class AppSettings: ObservableObject {
         bunnyTerminalEnabled = true
         bunnyAutoRunCommands = false
         bunnyThinkingEnabled = false
+        autoCheckUpdates = true
     }
 
     func exportBunnyConfig(includeAPIKey: Bool = false) -> BunnyConfig {

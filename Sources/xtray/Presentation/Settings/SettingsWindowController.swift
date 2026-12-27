@@ -7,6 +7,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
     private let settings: AppSettings
     private let clipboardMonitor: ClipboardMonitor
     private let shelfService: FileShelfService
+    private let updateService: UpdateService
     private let navigation = SettingsNavigationState()
     private let onToggleIsland: () -> Void
     private var window: NSWindow?
@@ -16,11 +17,13 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         settings: AppSettings,
         clipboardMonitor: ClipboardMonitor,
         shelfService: FileShelfService,
+        updateService: UpdateService,
         onToggleIsland: @escaping () -> Void
     ) {
         self.settings = settings
         self.clipboardMonitor = clipboardMonitor
         self.shelfService = shelfService
+        self.updateService = updateService
         self.onToggleIsland = onToggleIsland
         super.init()
         bindAccentIcon()
@@ -55,6 +58,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
             settings: settings,
             clipboardMonitor: clipboardMonitor,
             shelfService: shelfService,
+            updateService: updateService,
             navigation: navigation,
             onToggleIsland: onToggleIsland
         )

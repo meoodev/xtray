@@ -221,6 +221,20 @@ enum L10nKey: String, CaseIterable, Sendable {
     case thinkingMode
     case terminalAccess
     case autoRunCommands
+
+    // Updates
+    case sectionUpdates
+    case autoCheckUpdates
+    case checkForUpdates
+    case checkingUpdates
+    case upToDate
+    case updateAvailablePrefix
+    case installUpdate
+    case downloadingUpdate
+    case installingUpdate
+    case updateNotificationTitle
+    case updateMenuItemPrefix
+    case updateErrorPrefix
 }
 
 enum L10n {
