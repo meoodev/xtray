@@ -50,7 +50,7 @@ Settings include themes (dark and light), custom colors, contour outline, animat
 
 ## Install
 
-Download `xtray-v1.0.0-macOS.zip` from [Releases](https://github.com/meoodev/xtray/releases/latest), unzip, and move `xtray.app` to `/Applications`.
+Download `xtray-v1.0.0-macOS.dmg` from [Releases](https://github.com/meoodev/xtray/releases/latest), open it, and drag `xtray.app` into `Applications`.
 
 Because the app is ad-hoc signed, on first launch right-click it and choose **Open** (or run `xattr -cr /Applications/xtray.app`).
 
