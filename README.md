@@ -4,10 +4,11 @@
 
 # xtray
 
-**A lightweight, native macOS notch island utility written in pure Swift.**
+**Turn the dead space beneath your MacBook notch into a blazing-fast command center.**
 
-Clipboard 2.0 · File Shelf · Quick Converter · Focus Timer & Calendar · Bunny AI Assistant
+Pure Swift. Zero dependencies. Invisible when closed — springs alive when you need it.
 
+[![Release](https://img.shields.io/github/v/release/meoodev/xtray?style=flat-square&color=4F8EF7&label=Download)](https://github.com/meoodev/xtray/releases/latest)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-0A0A0C?style=flat-square&logo=apple&logoColor=white)
 ![Swift 6](https://img.shields.io/badge/Swift-6.0-F05138?style=flat-square&logo=swift&logoColor=white)
 ![UI](https://img.shields.io/badge/UI-SwiftUI%20%2B%20AppKit-4F8EF7?style=flat-square)
@@ -16,104 +17,69 @@ Clipboard 2.0 · File Shelf · Quick Converter · Focus Timer & Calendar · Bunn
 
 <br />
 
-<a href="#-features">Features</a> •
-<a href="#-screenshots">Screenshots</a> •
-<a href="#-quick-start">Quick Start</a> •
-<a href="#-gestures--shortcuts">Shortcuts</a> •
-<a href="#-architecture">Architecture</a> •
-<a href="#-bunny-ai">Bunny AI</a>
+[**⬇ Download v1.0.0**](https://github.com/meoodev/xtray/releases/latest) •
+[Preview](#-preview) •
+[Features](#-features) •
+[Bunny AI](#-bunny-ai) •
+[Shortcuts](#-gestures--shortcuts) •
+[Build from Source](#-build-from-source)
+
+<br />
+
+<img src="docs/screenshots/island-clipboard.png" alt="xtray island preview" width="680" />
 
 </div>
 
 ---
 
+## 📸 Preview
+
+Every screenshot below is rendered directly from `xtray`'s real SwiftUI & AppKit views.
+
+| **Quick Converter** | **Focus Timer & Calendar** |
+| :---: | :---: |
+| <img src="docs/screenshots/island-converter.png" alt="Quick Converter tab" width="440" /> | <img src="docs/screenshots/island-focus.png" alt="Focus tab" width="440" /> |
+| Currency (live + offline), Length, Weight, Temp, Data & CSS | Pomodoro countdown with live notch badge & read-only EventKit |
+
+| **Bunny AI Assistant** | **Liquid Glass Settings** |
+| :---: | :---: |
+| <img src="docs/screenshots/island-bunny.png" alt="Bunny AI tab" width="440" /> | <img src="docs/screenshots/settings.png" alt="Settings window" width="440" /> |
+| Local LM Studio or any OpenAI-compatible API + safe zsh cards | Full RGBA themes, spring physics, contour styling & RU/EN i18n |
+
+---
+
 ## ✨ Features
 
-`xtray` turns the area under your MacBook notch into a smooth, spring-animated floating capsule that stays completely invisible when collapsed and expands on hover or click.
+`xtray` floats seamlessly below the menu bar as a compact, spring-animated capsule — **5 focused tools, one fluid two-finger swipe away.**
 
-| Tab | What it does |
+| Tool | Highlights |
 | :--- | :--- |
-| **Clipboard 2.0** | Live clipboard history with instant search, **pinned snippets** (persisted across restarts), **image thumbnails** (PNG/TIFF), **HEX/RGB/RGBA color swatches**, and automatic skipping of concealed/password types. |
-| **File Shelf** | Drag files or folders directly into the notch to keep quick URL references. Native AppKit `NSDraggingSource` drag-out with **Copy-only mode** and **auto-remove after drop**. |
-| **Quick Converter** | Instant conversion for **Currency** (live rates via `open.er-api.com` with offline fallback), **Length**, **Weight**, **Temperature**, **Data**, and **CSS** (`px/rem/em/pt`) — one-click copy. |
-| **Focus & Calendar** | Pomodoro timer (`5 / 15 / 25 / 45 min`) with progress ring, live badge under the notch (or in the menu bar on non-notched displays), and read-only upcoming **EventKit** events. |
-| **Bunny AI** | Built-in mini chat compatible with any OpenAI-style `/chat/completions` API (including local **LM Studio**). Features **thinking-mode toggle**, **Keychain** API key storage, and safe **zsh terminal execution** via collapsible command cards. |
+| 📋 **Clipboard 2.0** | Real-time history with instant search, **pinned snippets** persisted across restarts, **PNG/TIFF image previews**, **HEX/RGB/RGBA color swatches**, and automatic skipping of password/concealed items. |
+| 📁 **File Shelf** | Drag files or folders onto the notch to stage URL references. Native AppKit `NSDraggingSource` drag-out supports **Copy-only mode** (never moves originals) and **auto-remove after drop**. |
+| ⇄ **Quick Converter** | One-click copy conversions across **Currency** (live rates from `open.er-api.com` + offline fallback), **Length**, **Weight**, **Temperature**, **Data**, and **CSS** (`px / rem / em / pt`). |
+| ⏱ **Focus & Calendar** | Pomodoro timer (`5 / 15 / 25 / 45 min`) with progress ring, completion chime, live badge under the notch (or in the menu bar on non-notched Macs), and read-only **EventKit** events. |
+| 🐰 **Bunny AI** | Fast inline AI chat for any OpenAI-compatible `/chat/completions` endpoint (tuned out of the box for local **LM Studio**). Includes **thinking-mode toggle**, **Keychain** API key storage, and collapsible `<terminal>` zsh command cards. |
 
-### 🎨 Customization & Liquid Glass Settings
-- **Dark Liquid Glass** Settings window with `NSVisualEffectView(.hudWindow)` backdrop.
-- Full **theme & RGBA color customization** (Soft Black, Graphite, Pure Black, Light, Custom).
-- Configurable **notch contour outline** (independent collapsed/expanded styles, solid/dashed, gradient, top fade, offset).
-- **Spring animation presets** (Smooth, Snappy, Bouncy, Custom) with live speed & damping sliders.
-- **Swipe sensitivity** tuning for continuous trackpad scrubbing across tabs.
-- **Live RU / EN localization** (including island, settings, converter, calendar dates, and menu bar dropdown).
-- **Automatic persistence** via `UserDefaults` + Keychain, plus **JSON import/export** for Bunny configuration.
-
----
-
-## 📸 Screenshots
-
-> Drop your captured screenshots into `docs/screenshots/` to display them automatically below.
-
-| Island — Clipboard & Files | Island — Converter & Focus |
-| :---: | :---: |
-| <img src="docs/screenshots/island-clipboard.png" alt="Clipboard tab" width="420" /><br /><sub><i>docs/screenshots/island-clipboard.png</i></sub> | <img src="docs/screenshots/island-converter.png" alt="Converter tab" width="420" /><br /><sub><i>docs/screenshots/island-converter.png</i></sub> |
-
-| Island — Bunny AI | Settings — Liquid Glass UI |
-| :---: | :---: |
-| <img src="docs/screenshots/island-bunny.png" alt="Bunny AI tab" width="420" /><br /><sub><i>docs/screenshots/island-bunny.png</i></sub> | <img src="docs/screenshots/settings.png" alt="Settings window" width="420" /><br /><sub><i>docs/screenshots/settings.png</i></sub> |
+### 🎨 Built to Blend In
+- **Zero-distraction collapsed state** — completely hidden when idle with an optional crisp contour outline.
+- **Dark Liquid Glass Settings** built with `NSVisualEffectView(.hudWindow)` and native macOS pop-up menus.
+- **Full theme & RGBA customization** — Soft Black, Graphite, Pure Black, Light, and Custom presets.
+- **Tuned spring physics** — Smooth, Snappy, Bouncy, and Custom animation curves + adjustable trackpad swipe sensitivity.
+- **Live RU / EN localization** — switches every tab, setting, converter unit, calendar date, and menu bar item instantly.
+- **Automatic persistence** — all preferences save live to `UserDefaults`, API keys to macOS Keychain, plus **JSON import/export** for Bunny configs.
 
 ---
 
-## 🚀 Quick Start
+## 🐰 Bunny AI
 
-### Requirements
-- **macOS 14.0+** (Sonoma or newer)
-- **Xcode** / Swift 6.0 toolchain
+Connect Bunny to any **OpenAI-compatible `/chat/completions`** server in seconds:
 
-### Run from SwiftPM
-```bash
-DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift build -c release
-```
-
-### Build & launch `xtray.app` bundle
-Packaging as a proper `.app` bundle ensures native macOS pop-up menus, Dock icon rendering, and `EventKit` permissions work cleanly:
-
-```bash
-DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift build -c debug
-BIN_DIR=$(DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift build -c debug --show-bin-path)
-APP_DIR="./build/xtray.app"
-
-rm -rf "$APP_DIR"
-mkdir -p "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources"
-cp "$BIN_DIR/xtray" "$APP_DIR/Contents/MacOS/xtray"
-chmod +x "$APP_DIR/Contents/MacOS/xtray"
-
-cat > "$APP_DIR/Contents/Info.plist" << 'EOF'
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-    <key>CFBundleExecutable</key><string>xtray</string>
-    <key>CFBundleIdentifier</key><string>com.local.xtray</string>
-    <key>CFBundleName</key><string>xtray</string>
-    <key>CFBundleDisplayName</key><string>xtray</string>
-    <key>CFBundleIconFile</key><string>AppIcon</string>
-    <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>1.0</string>
-    <key>CFBundleVersion</key><string>1</string>
-    <key>LSMinimumSystemVersion</key><string>14.0</string>
-    <key>LSUIElement</key><true/>
-    <key>NSPrincipalClass</key><string>NSApplication</string>
-    <key>NSHighResolutionCapable</key><true/>
-    <key>NSCalendarsFullAccessUsageDescription</key>
-    <string>xtray reads upcoming calendar events to show them in the Focus tab.</string>
-</dict>
-</plist>
-EOF
-
-codesign --force --deep --sign - "$APP_DIR"
-open "$APP_DIR"
-```
+- **Local LM Studio (recommended):**
+  - Base URL: `http://localhost:1234/v1`
+  - Model: `google/gemma-4-e4b` (or any model you have loaded)
+  - API Key: optional for `localhost`
+- **Thinking-mode toggle:** send `chat_template_kwargs.enable_thinking = false` and strip `<think>…</think>` blocks for crisp, direct answers.
+- **Safe terminal access:** when enabled, Bunny proposes compact zsh commands inside collapsible `Command · zsh` cards with explicit **Run / Decline** approval (auto-run is off by default).
 
 ---
 
@@ -122,84 +88,73 @@ open "$APP_DIR"
 | Action | Input |
 | :--- | :--- |
 | Open / close island | Hover or click the notch area |
-| Switch tabs continuously | Two-finger horizontal swipe (scrub across all 5 tabs) |
-| Jump to specific tab | `⌘1` Clipboard · `⌘2` Files · `⌘3` Converter · `⌘4` Focus · `⌘5` Bunny |
-| Open Settings | Gear icon inside the island or menu bar icon → `⌘,` |
-| Clear active tab | Trash icon inside the island (keeps pinned snippets) |
+| Scrub across tabs | Two-finger horizontal swipe |
+| Jump to tab | `⌘1` Clipboard · `⌘2` Files · `⌘3` Converter · `⌘4` Focus · `⌘5` Bunny |
+| Open Settings | Gear button in island or menu bar → `⌘,` |
+| Clear active tab | Trash button in island *(keeps pinned snippets)* |
 | Quit | Menu bar icon → `⌘Q` |
 
 ---
 
-## 🐰 Bunny AI
+## 🚀 Install or Build from Source
 
-Bunny connects to any **OpenAI-compatible `/chat/completions`** endpoint.
+### Option 1 — Prebuilt Release (Recommended)
+1. Download **`xtray-v1.0.0-macOS.zip`** from [**Releases**](https://github.com/meoodev/xtray/releases/latest).
+2. Unzip and move **`xtray.app`** to `/Applications`.
+3. On first launch (ad-hoc signed), right-click → **Open** (or clear quarantine with `xattr -cr /Applications/xtray.app`).
 
-- **Local LM Studio example:**
-  - Base URL: `http://localhost:1234/v1`
-  - Model: `google/gemma-4-e4b` (or any loaded model)
-  - API Key: optional for `localhost`
-- **Thinking mode toggle:** disable reasoning output for faster direct answers (`chat_template_kwargs.enable_thinking = false` + `<think>…</think>` stripping).
-- **Safe terminal access:** when enabled, Bunny proposes compact zsh commands inside collapsible `Command · zsh` cards with **Run** / **Decline** confirmation buttons (auto-run is off by default).
+### Option 2 — Build from Source
+Requires **macOS 14.0+** and **Xcode / Swift 6.0**.
+
+```bash
+git clone https://github.com/meoodev/xtray.git
+cd xtray
+
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift build -c release
+BIN_DIR=$(DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift build -c release --show-bin-path)
+APP_DIR="./build/xtray.app"
+
+rm -rf "$APP_DIR"
+mkdir -p "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources"
+cp "$BIN_DIR/xtray" "$APP_DIR/Contents/MacOS/xtray"
+chmod +x "$APP_DIR/Contents/MacOS/xtray"
+# Add Info.plist & AppIcon.icns, then:
+codesign --force --deep --sign - "$APP_DIR"
+open "$APP_DIR"
+```
 
 ---
 
 ## 🧱 Architecture
 
-Clean OOP/SOLID separation with zero external dependencies:
+Clean OOP/SOLID separation with **zero external packages**:
 
 ```text
 Sources/xtray/
-├── App/
-│   ├── main.swift
-│   └── AppDelegate.swift              # Composition root
-├── Domain/
-│   ├── Models/                        # Value types, presets, languages, tab enums
-│   └── Protocols/                     # Service & geometry abstractions
-├── Services/
-│   ├── AI/                            # BunnyChatService, KeychainHelper, TerminalCommandRunner
-│   ├── Clipboard/                     # ClipboardMonitor
-│   ├── Converter/                     # QuickConverterService
-│   ├── Focus/                         # FocusTimerService, CalendarEventsService
-│   ├── Localization/                  # L10n, Locales/{LocaleRU,LocaleEN}.swift
-│   ├── Navigation/                    # CarouselSwipeController, DragIntentGuard
-│   ├── Screen/                        # NotchGeometryCalculator
-│   └── Settings/                      # AppSettings, UserDefaultsSettingsStore
-└── Presentation/
-    ├── Common/                        # AppIconGenerator, NativePopupPicker, FirstMouseHostingView, NotchShape, UITheme
-    ├── Island/                        # IslandPanel, IslandView, NotchPanelController, DropTargetContainerView, Components/
-    ├── Settings/                      # SettingsWindowController, SettingsView, Components/GlassComponents.swift
-    └── StatusBar/                     # StatusBarController
+├── App/               # main.swift, AppDelegate (composition root)
+├── Domain/            # Models (presets, tabs, clipboard, Bunny) & Protocols
+├── Services/          # AI, Clipboard, Converter, Focus, Localization, Navigation, Screen, Settings
+└── Presentation/      # Common (icon, native popups, shapes), Island, Settings (Liquid Glass), StatusBar
 
-Tests/xtrayTests/
-├── BunnyAndStatusBarTests.swift
-├── CarouselSwipeControllerTests.swift
-├── ClickTargetAndFocusTests.swift
-├── ClipboardAndServicesTests.swift
-├── DragIntentGuardTests.swift
-└── LocalizationTests.swift
+Tests/xtrayTests/      # 30 XCTest unit tests covering physics, clicks, drag guards, converter, Bunny & i18n
 ```
 
----
-
-## 🧪 Tests
-
+Run tests:
 ```bash
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test
 ```
-
-Covers swipe physics & halfway reversal, click-target reliability, drag-intent guard, clipboard search/color detection, converter math, focus timer, Bunny config/command extraction/cancellation, status bar behavior, and RU/EN localization completeness (**30/30 passing**).
 
 ---
 
 ## 🔒 Privacy & Security
 
-- API keys are stored in **macOS Keychain** (`KeychainHelper`), never inside exported JSON configs (`includeAPIKey: false`).
-- Password / concealed clipboard entries are ignored by default.
-- Calendar access is strictly **read-only**.
-- Terminal commands require explicit **Run** approval unless auto-run is enabled by the user.
+- API keys live in **macOS Keychain** (`KeychainHelper`) and are never included in exported JSON configs.
+- Concealed / password clipboard entries are ignored by default.
+- Calendar integration is strictly **read-only**.
+- Terminal commands require explicit confirmation unless auto-run is enabled.
 
 ---
 
 <div align="center">
-  <sub>Built with pure Swift, SwiftUI, and AppKit for macOS.</sub>
+  <sub>Made with pure Swift, SwiftUI, and AppKit for macOS.</sub>
 </div>
