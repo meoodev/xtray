@@ -6,6 +6,7 @@ enum IslandTab: String, CaseIterable, Identifiable, Sendable {
     case converter
     case focus
     case bunny
+    case text
 
     var id: String { rawValue }
 
@@ -16,6 +17,7 @@ enum IslandTab: String, CaseIterable, Identifiable, Sendable {
         case .converter: return .tabConverter
         case .focus: return .tabFocus
         case .bunny: return .tabBunny
+        case .text: return .tabText
         }
     }
 
@@ -26,6 +28,7 @@ enum IslandTab: String, CaseIterable, Identifiable, Sendable {
         case .converter: return "arrow.left.arrow.right"
         case .focus: return "timer"
         case .bunny: return "hare"
+        case .text: return "waveform.and.mic"
         }
     }
 }

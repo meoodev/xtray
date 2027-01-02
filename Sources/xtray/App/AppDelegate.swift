@@ -10,6 +10,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let timerService: FocusTimerService
     private let calendarService: CalendarEventsService
     private let bunnyService: BunnyChatService
+    private let textService: TextTabService
     private let updateService: UpdateService
     private let geometryCalculator: NotchGeometryProviding
 
@@ -26,12 +27,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         self.timerService = FocusTimerService()
         self.calendarService = CalendarEventsService()
         self.bunnyService = BunnyChatService(settings: appSettings)
+        self.textService = TextTabService()
         self.updateService = UpdateService(settings: appSettings)
         self.geometryCalculator = NotchGeometryCalculator()
         super.init()
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        installMainMenu()
         AppIconGenerator.applyDockIcon(accentColor: settings.accentColor)
         clipboardMonitor.start()
 
@@ -42,6 +45,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             timerService: timerService,
             calendarService: calendarService,
             bunnyService: bunnyService,
+            textService: textService,
             settings: settings,
             geometryCalculator: geometryCalculator,
             onOpenSettings: { [weak self] in
@@ -89,6 +93,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             name: NSApplication.didChangeScreenParametersNotification,
             object: nil
         )
+    }
+
+    private func installMainMenu() {
+        let mainMenu = NSMenu()
+        let appItem = NSMenuItem()
+        let appMenu = NSMenu()
+        appMenu.addItem(withTitle: "Quit xtray", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appItem.submenu = appMenu
+        mainMenu.addItem(appItem)
+
+        let editItem = NSMenuItem()
+        let editMenu = NSMenu(title: "Edit")
+        editMenu.addItem(withTitle: "Undo", action: Selector(("undo:")), keyEquivalent: "z")
+        let redo = editMenu.addItem(withTitle: "Redo", action: Selector(("redo:")), keyEquivalent: "z")
+        redo.keyEquivalentModifierMask = [.command, .shift]
+        editMenu.addItem(.separator())
+        editMenu.addItem(withTitle: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        editMenu.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        editMenu.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        editMenu.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        editItem.submenu = editMenu
+        mainMenu.addItem(editItem)
+
+        NSApp.mainMenu = mainMenu
     }
 
     func applicationWillTerminate(_ notification: Notification) {

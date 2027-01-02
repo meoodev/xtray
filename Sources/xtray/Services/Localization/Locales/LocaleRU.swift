@@ -8,6 +8,7 @@ enum LocaleRU {
         .tabConverter: "Конвертер",
         .tabFocus: "Фокус",
         .tabBunny: "Bunny",
+        .tabText: "Текст",
 
         // Settings sections
         .settingsGeneral: "Общие",
@@ -235,6 +236,21 @@ enum LocaleRU {
         .installingUpdate: "Установка…",
         .updateNotificationTitle: "Обновление xtray",
         .updateMenuItemPrefix: "Обновить до",
-        .updateErrorPrefix: "Ошибка:"
+        .updateErrorPrefix: "Ошибка:",
+
+        // Text (dictation & translation)
+        .textDictate: "Диктовать",
+        .textStop: "Стоп",
+        .textTranscribing: "Расшифровка…",
+        .textTranslate: "Перевести",
+        .textTranslating: "Перевод…",
+        .textInputPlaceholder: "Надиктуйте или введите текст для перевода…",
+        .textOutputPlaceholder: "Здесь появится перевод",
+        .textCopied: "Скопировано",
+        .textSwapLanguages: "Поменять языки",
+        .textModelsHint: "Локальные модели: tinyasr и tinytranslate",
+        .textInstallModel: "Установить",
+        .textModelNotInstalled: "Модель не установлена",
+        .textShowOriginal: "Оригинал"
     ]
 }

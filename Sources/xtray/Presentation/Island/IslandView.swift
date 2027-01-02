@@ -9,6 +9,7 @@ struct IslandView: View {
     @ObservedObject var timerService: FocusTimerService
     @ObservedObject var calendarService: CalendarEventsService
     @ObservedObject var bunnyService: BunnyChatService
+    @ObservedObject var textService: TextTabService
 
     let onToggle: () -> Void
     let onRequestCollapse: () -> Void
@@ -350,7 +351,7 @@ struct IslandView: View {
         switch state.activeTab {
         case .clipboard: return clipboardMonitor.items.isEmpty ? nil : clipboardMonitor.items.count
         case .files: return shelfService.items.isEmpty ? nil : shelfService.items.count
-        case .converter, .focus, .bunny: return nil
+        case .converter, .focus, .bunny, .text: return nil
         }
     }
 
@@ -359,6 +360,7 @@ struct IslandView: View {
         case .clipboard: return clipboardMonitor.items.contains { !$0.isPinned }
         case .files: return !shelfService.items.isEmpty
         case .bunny: return !bunnyService.messages.isEmpty
+        case .text: return textService.canClear
         case .converter, .focus: return false
         }
     }
@@ -378,6 +380,8 @@ struct IslandView: View {
                 FocusTabView(timerService: timerService, calendarService: calendarService, settings: settings)
                     .frame(width: pageWidth, height: geo.size.height)
                 BunnyTabView(bunnyService: bunnyService, settings: settings, onOpenSettings: onOpenSettings)
+                    .frame(width: pageWidth, height: geo.size.height)
+                TextTabView(textService: textService, settings: settings)
                     .frame(width: pageWidth, height: geo.size.height)
             }
             .offset(x: -activeIndex * pageWidth + state.swipeOffset)
@@ -498,6 +502,7 @@ struct IslandView: View {
         case .clipboard: clipboardMonitor.clear()
         case .files: shelfService.clear()
         case .bunny: bunnyService.clearHistory()
+        case .text: textService.clear()
         case .converter, .focus: break
         }
     }

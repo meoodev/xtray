@@ -8,6 +8,7 @@ enum LocaleEN {
         .tabConverter: "Converter",
         .tabFocus: "Focus",
         .tabBunny: "Bunny",
+        .tabText: "Text",
 
         // Settings sections
         .settingsGeneral: "General",
@@ -235,6 +236,21 @@ enum LocaleEN {
         .installingUpdate: "Installing…",
         .updateNotificationTitle: "xtray Update",
         .updateMenuItemPrefix: "Update to",
-        .updateErrorPrefix: "Error:"
+        .updateErrorPrefix: "Error:",
+
+        // Text (dictation & translation)
+        .textDictate: "Dictate",
+        .textStop: "Stop",
+        .textTranscribing: "Transcribing…",
+        .textTranslate: "Translate",
+        .textTranslating: "Translating…",
+        .textInputPlaceholder: "Dictate or type text to translate…",
+        .textOutputPlaceholder: "Translation will appear here",
+        .textCopied: "Copied",
+        .textSwapLanguages: "Swap languages",
+        .textModelsHint: "Local models: tinyasr & tinytranslate",
+        .textInstallModel: "Install",
+        .textModelNotInstalled: "Model not installed",
+        .textShowOriginal: "Show original"
     ]
 }

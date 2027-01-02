@@ -7,6 +7,7 @@ enum L10nKey: String, CaseIterable, Sendable {
     case tabConverter
     case tabFocus
     case tabBunny
+    case tabText
 
     // Settings sections
     case settingsGeneral
@@ -235,6 +236,21 @@ enum L10nKey: String, CaseIterable, Sendable {
     case updateNotificationTitle
     case updateMenuItemPrefix
     case updateErrorPrefix
+
+    // Text (dictation & translation)
+    case textDictate
+    case textStop
+    case textTranscribing
+    case textTranslate
+    case textTranslating
+    case textInputPlaceholder
+    case textOutputPlaceholder
+    case textCopied
+    case textSwapLanguages
+    case textModelsHint
+    case textInstallModel
+    case textModelNotInstalled
+    case textShowOriginal
 }
 
 enum L10n {

@@ -76,6 +76,8 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         window.setContentSize(NSSize(width: 640, height: 500))
         window.center()
         window.isReleasedWhenClosed = false
+        window.level = .normal
+        window.collectionBehavior = [.managed, .fullScreenNone]
         window.delegate = self
 
         let colorPanel = NSColorPanel.shared

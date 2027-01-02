@@ -27,7 +27,7 @@ final class UpdateService: ObservableObject {
 
     static let repository = "meoodev/xtray"
     static let latestReleaseEndpoint = URL(string: "https://api.github.com/repos/\(repository)/releases/latest")!
-    private static let checkIntervalSeconds: TimeInterval = 6 * 60 * 60
+    private static let checkIntervalSeconds: TimeInterval = 30 * 60
 
     private let settings: AppSettings
     private var periodicTimer: Timer?

@@ -1,8 +1,10 @@
 .DS_Store
 .build/
 .swiftpm/
+.vendor/
 build/
 DerivedData/
+native/*/target/
 *.xcuserdata
 *.xcworkspace/xcuserdata/
 *.swp

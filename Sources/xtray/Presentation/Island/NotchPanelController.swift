@@ -17,6 +17,7 @@ final class NotchPanelController {
     private let timerService: FocusTimerService
     private let calendarService: CalendarEventsService
     private let bunnyService: BunnyChatService
+    private let textService: TextTabService
     private let settings: AppSettings
     private let geometryCalculator: NotchGeometryProviding
     private let onOpenSettings: () -> Void
@@ -40,6 +41,7 @@ final class NotchPanelController {
         timerService: FocusTimerService,
         calendarService: CalendarEventsService,
         bunnyService: BunnyChatService,
+        textService: TextTabService,
         settings: AppSettings,
         geometryCalculator: NotchGeometryProviding,
         onOpenSettings: @escaping () -> Void
@@ -50,6 +52,7 @@ final class NotchPanelController {
         self.timerService = timerService
         self.calendarService = calendarService
         self.bunnyService = bunnyService
+        self.textService = textService
         self.settings = settings
         self.geometryCalculator = geometryCalculator
         self.onOpenSettings = onOpenSettings
@@ -85,6 +88,7 @@ final class NotchPanelController {
             timerService: timerService,
             calendarService: calendarService,
             bunnyService: bunnyService,
+            textService: textService,
             onToggle: { [weak self] in self?.toggle() },
             onRequestCollapse: { [weak self] in self?.collapse() },
             onSelectTab: { [weak self] tab in self?.selectTab(tab) },
