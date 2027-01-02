@@ -64,6 +64,10 @@ final class TextTabService: ObservableObject {
         translateStatus = modelManager.status(for: .tinytranslate, language: targetLanguage)
     }
 
+    func ensureLIDReady() async {
+        try? await modelManager.ensureLIDAndVADIfNeeded()
+    }
+
     func ensureASRModelIfNeeded() async throws {
         guard !modelManager.isLanguageInstalled(.tinyasr, language: sourceLanguage) else {
             asrStatus = .ready

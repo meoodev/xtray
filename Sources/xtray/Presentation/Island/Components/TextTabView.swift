@@ -34,6 +34,9 @@ struct TextTabView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .task {
+            await textService.ensureLIDReady()
+        }
     }
 
     private var modelNotInstalledView: some View {
@@ -72,6 +75,9 @@ struct TextTabView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .task {
+            await textService.ensureLIDReady()
+        }
     }
 
     private var mainContentView: some View {

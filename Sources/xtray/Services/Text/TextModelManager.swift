@@ -109,6 +109,24 @@ struct TextModelManager: Sendable {
         FileManager.default.fileExists(atPath: modelFileURL(for: kind, language: language).path)
     }
 
+    func lidModelURL() -> URL {
+        directory(for: .tinyasr).appendingPathComponent("tinylid.bin", isDirectory: false)
+    }
+
+    func ensureLIDAndVADIfNeeded(onProgress: @escaping @Sendable (Double) -> Void = { _ in }) async throws {
+        let vadDest = vadModelURL()
+        if !FileManager.default.fileExists(atPath: vadDest.path) {
+            let vadURL = URL(string: "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/silero_vad.onnx.gz")!
+            try await downloadAndDecompress(from: vadURL, to: vadDest, onProgress: { p in onProgress(p * 0.5) })
+        }
+        let lidDest = lidModelURL()
+        if !FileManager.default.fileExists(atPath: lidDest.path) {
+            let lidURL = URL(string: "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/tinylid.bin.gz")!
+            try await downloadAndDecompress(from: lidURL, to: lidDest, onProgress: { p in onProgress(0.5 + p * 0.5) })
+        }
+        onProgress(1.0)
+    }
+
     func ensureModel(
         for kind: TextModelKind,
         language: TextLanguage,
@@ -202,6 +220,12 @@ struct TextModelManager: Sendable {
     }
 
     func resolvedExecutableURL(for kind: TextModelKind) -> URL? {
+        if let resourceURL = Bundle.main.resourceURL {
+            let bundled = resourceURL.appendingPathComponent(kind.rawValue, isDirectory: false)
+            if FileManager.default.isExecutableFile(atPath: bundled.path) {
+                return bundled
+            }
+        }
         let local = binaryPath(for: kind)
         if FileManager.default.isExecutableFile(atPath: local.path) {
             return local
