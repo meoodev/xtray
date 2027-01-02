@@ -75,3 +75,18 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test
 - Settings are saved automatically; API keys are stored in macOS Keychain.
 - Calendar access is read-only.
 - For local Bunny setup (e.g. LM Studio), use `http://localhost:1234/v1` and any loaded model name.
+
+## Local Text & Translation
+
+The **Text** tab runs completely offline using lightweight quantized models downloaded on demand per language:
+
+- **Speech-to-Text (`tinyasr` + `tinylid`)** — [github.com/dkaraush/tinyasr](https://github.com/dkaraush/tinyasr)
+  - Supports live streaming dictation with automatic spoken language detection (`tinylid`) and full-context finalization.
+- **Translation (`tinytranslate`)** — [github.com/dkaraush/tinytranslate](https://github.com/dkaraush/tinytranslate)
+  - Modular on-device neural translation (`core` + per-language `enc`/`dec` packs) with instant **Translate ↔ Show original** toggle.
+
+Build and install the local CLI wrappers:
+
+```bash
+./scripts/build-text-engines.sh
+```
