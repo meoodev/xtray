@@ -39,7 +39,7 @@ struct TinyTranslateService: TextTranslationEngine, Sendable {
         return try await Self.runProcess(executable: executable, arguments: arguments, stdinText: trimmed)
     }
 
-    private static func detectLanguage(for text: String) -> TextLanguage {
+    static func detectLanguage(for text: String) -> TextLanguage {
         let recognizer = NLLanguageRecognizer()
         recognizer.processString(text)
         if let dominant = recognizer.dominantLanguage {

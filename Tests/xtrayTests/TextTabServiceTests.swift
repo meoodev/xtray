@@ -208,7 +208,7 @@ final class TextTabServiceTests: XCTestCase {
         XCTAssertTrue(manager.isLanguageInstalled(.tinytranslate, language: .fr))
         XCTAssertEqual(service.translateStatus, .ready)
         let downloadCount = await downloader.count()
-        XCTAssertEqual(downloadCount, 4) // core + fr + fr_in + fr_out
+        XCTAssertEqual(downloadCount, 7) // core + target (fr) + detected source (en)
     }
 
     func testBinaryAloneWithoutModelPackReportsNotInstalled() throws {

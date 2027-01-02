@@ -269,9 +269,19 @@ final class TextTabService: ObservableObject {
             if !modelManager.isLanguageInstalled(.tinytranslate, language: targetLanguage) {
                 try await ensureTranslateModelIfNeeded()
             }
+            let effectiveSource = (sourceLanguage == .auto) ? TinyTranslateService.detectLanguage(for: trimmed) : sourceLanguage
+            if !modelManager.isLanguageInstalled(.tinytranslate, language: effectiveSource) {
+                translateStatus = .downloading(progress: 0)
+                try await modelManager.ensureModel(for: .tinytranslate, language: effectiveSource) { [weak self] progress in
+                    Task { @MainActor [weak self] in
+                        self?.translateStatus = .downloading(progress: progress)
+                    }
+                }
+                translateStatus = .ready
+            }
             let result = try await translateEngine.translate(
                 text: trimmed,
-                from: sourceLanguage,
+                from: effectiveSource,
                 to: targetLanguage
             )
             translatedText = result
